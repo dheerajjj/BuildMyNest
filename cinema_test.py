@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
  t.set_default_timeout(4000)
- t.goto(Path('dist/index.html').resolve().as_uri()+'#studio')
+ t.goto(Path('dist/reference-studio.html').resolve().as_uri()+'#studio')
  t.select_option('#style','3')
  t.select_option('#finish','0')
  t.select_option('#beds','3')

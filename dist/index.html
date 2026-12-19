@@ -1,12 +1,42 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf8f3"><title>BuildMyNest · Home design studio</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="photos.css">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="room0.css"><link rel="stylesheet" href="room1.css"><link rel="stylesheet" href="room2.css"><link rel="stylesheet" href="room3.css"></head>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#244b40">
+  <meta name="description" content="Your Indian home, thoughtfully planned. Explore family-first concept layouts, transparent budgets, Vaastu preferences and a practical path to your architect.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>BuildMyNest — A home that feels like you</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="planner.css">
+  <script src="planner-core.js" defer></script>
+  <script src="planner-app.js" defer></script>
+</head>
 <body>
-<header><a href="#" aria-label="BuildMyNest home"><svg width="34" height="36" viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 31V12L17 3L31 12V31H10V16L17 11L24 16V25H17V18"/></svg>BuildMyNest</a>
-<nav><a href="#">Explore</a><a href="#studio">Studio</a><a href="#saved">Saved</a></nav></header>
-<main></main>
-<dialog><form method="dialog"><button style="float:right">Close</button></form><div id="report"></div><button class="primary" onclick="window.print()">Print / Save PDF</button></dialog>
-<script src="model.js"></script><script src="view.js"></script><script src="three.min.js"></script><script src="studio.js"></script><script src="tour.js"></script><script src="architect.js"></script><script src="app.js"></script></body></html>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 40 42" aria-hidden="true"><path d="M5 35V17L20 5l15 12v18H25V22H15v13Z"/><path d="M1 16 20 1l19 15M20 5v9"/></svg>
+      <span>BuildMy<span class="brand-accent">Nest</span><small>Rooted in India. Made for you.</small></span>
+    </a>
+    <div class="header-actions"><span id="connection" class="connection">Private by design</span><button class="button small outline" id="install-app" hidden>Install app</button><a class="button small desktop-only" href="#brief">Plan your home <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="#home" data-nav="home"><span aria-hidden="true">⌂</span>Discover</a>
+    <a href="#brief" data-nav="brief"><span aria-hidden="true">▤</span>My brief</a>
+    <a href="#workspace" data-nav="workspace"><span aria-hidden="true">▦</span>My home</a>
+    <a href="#saved" data-nav="saved"><span aria-hidden="true">♡</span>Saved</a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Remove this saved home?</h2>
+    <p>This removes the saved copy on this device. Download a backup first if you need it.</p>
+    <div class="actions"><button class="button outline" data-action="cancel-delete">Keep home</button><button class="button danger" data-action="confirm-delete">Remove saved home</button></div>
+  </dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <noscript><section class="panel"><h1>Welcome to BuildMyNest</h1><p>Enable JavaScript to use the interactive home planner. Your details stay in your browser unless you choose to export or share them.</p></section></noscript>
+</body>
+</html>

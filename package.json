@@ -1,0 +1,20 @@
+{
+  "name": "buildmynest",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A mobile-first Indian home concept planner",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "test": "node --test tests/core.test.cjs",
+    "test:legacy": "node verify.cjs",
+    "test:e2e": "playwright test",
+    "check": "node scripts/check.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
+  }
+}

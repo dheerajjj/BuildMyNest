@@ -1,6 +1,8 @@
 # BuildMyNest
 
-Mobile-first concept planner. Serve with `python -m http.server 8000 --directory dist`, then visit http://localhost:8000. Static hosting should use dist as the root. No keys, external services or accounts required.
+The mobile-first v2 planner is now the default entry point. See README.md for its guided journey, architecture, local setup, tests and scope limits. The notes below document the **preserved original reference studio**, available at `reference-studio.html`.
+
+Serve with `npm start` or `python -m http.server 8000 --directory dist`. Static hosting should use dist as the root. No keys, external services or accounts required.
 
 Enter a brief like “36 by 60, 3 BHK, west facing, Kerala”. Review all fields. English keyword matching recognises rectangular dimensions in feet, 1–3 bedrooms, cardinal frontage and four style families. Unsupported words are ignored. The road is always drawn at the bottom. Style images are generated references, not renders of the parcel.
 

@@ -5,7 +5,7 @@ with sync_playwright() as pw:
  t=b.new_page(viewport={'width':375,'height':812})
  errors=[]
  t.on("pageerror",lambda e:errors.append(str(e)))
- t.goto(Path('dist/index.html').resolve().as_uri())
+ t.goto(Path('dist/reference-studio.html').resolve().as_uri())
  t.set_default_timeout(3000)
  t.screenshot(path='/tmp/home.png')
  t.locator('.card').nth(1).click()
