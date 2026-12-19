@@ -10,7 +10,7 @@ function panorama(m){
  try{renderer=new T.WebGLRenderer({canvas:c})}catch{c.replaceWith('Enable WebGL for panoramic viewing.');return}
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(70,1.55,.1,100)
  const geo=new T.SphereGeometry(10,96,64);geo.scale(-1,1,1)
- let yaw=0,pitch=0,drag,dead=false,map,mat
+ let yaw=Math.PI/2,pitch=0,drag,dead=false,map,mat
  function draw(){
  const w=c.clientWidth,h=c.clientHeight
  renderer.setSize(w*1.5,h*1.5,false);camera.aspect=w/h
