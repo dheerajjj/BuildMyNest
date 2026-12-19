@@ -62,3 +62,5 @@ i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:m
 #cinema .row{font-size:14px}
 .panel{min-width:0}
 @media(max-width:600px){.caption{font-size:16px;padding:25px 10px 10px}.caption button{font-size:12px;padding:10px}.compact button,.panel>.chips button{padding:10px;font-size:12px}}
+.wide{position:fixed;inset:0;background:#faf9f5;z-index:5;padding:12px;overflow:auto}.wide #vr{height:66dvh;width:100%}#vr{cursor:grab}#drawing>svg:first-child{max-height:78vh}
+@media print{.gallery{print-color-adjust:exact;max-width:360px}#report h3{break-after:avoid}}
