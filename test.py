@@ -12,6 +12,7 @@ with sync_playwright() as pw:
  t.fill('#brief','36 by 60, 3 bhk, west facing, Kerala')
  t.get_by_text('Use my brief',exact=False).click()
  assert t.locator('#beds').input_value()=='3'
+ t.get_by_text('3D model',exact=True).click()
  t.locator('canvas').screenshot(path='/tmp/model.png')
  t.get_by_text('Pause',exact=True).click()
  t.get_by_text('Mirror plan').click()
