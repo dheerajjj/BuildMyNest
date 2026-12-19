@@ -8,7 +8,7 @@ function openDesign(i){mode=3;roomIndex=0;p={...p,style:i,finish:i};location.has
 function restore(i){mode=3;roomIndex=0;p=saved()[i];location.hash='studio'}
 function removeDesign(i){const list=saved();list.splice(i,1);localStorage.nests=JSON.stringify(list);render()}
 function render(){
- disposeTour();cancelAnimationFrame(frame)
+ stopVR();disposeTour();cancelAnimationFrame(frame)
  const page=location.hash.slice(1)
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash.slice(1)===page))
  if(page==='studio')studio()
@@ -56,7 +56,7 @@ function applyBrief(){
  update()
 }
 function update(){
- disposeTour();cancelAnimationFrame(frame)
+ stopVR();disposeTour();cancelAnimationFrame(frame)
  const invalid=Object.keys(limits).find(k=>!$('#'+k).validity.valid)
  $('#result').innerHTML=''
  if(invalid){const [label,min,max]=limits[invalid];$('#notice').textContent=label+' must be '+min+'–'+max+'.';$('details').open=true;return}
@@ -68,14 +68,14 @@ function update(){
  if(m.error)return
  p=q
  $('#result').innerHTML=`<div class="eyebrow">${styles[p.style]} · ${p.beds} BHK · ${p.face}</div>
- <div class="chips">${[3,4,1,0,2,5].map(i=>`<button class="${mode===i?'selected':''}" onclick="mode=${i};update()">${['3D model','Floor plan','Interiors','Renders','Walkthrough','MEP'][i]}</button>`).join('')}</div>
- <div id="drawing">${mode===0?'<canvas aria-label="Rotating cutaway of your home"></canvas>':mode===1?plan(m,p):mode===3?renders(m):mode===4?cinema():mode===5?mep(m):interior()}</div>
+ <div class="chips">${[3,4,1,2,5,6].map(i=>`<button class="${mode===i?'selected':''}" onclick="mode=${i};update()">${['3D model','Floor plan','Interiors','Renders','Walkthrough','MEP','Video study'][i]}</button>`).join('')}</div>
+ <div id="drawing">${mode===0?'<canvas aria-label="Rotating cutaway of your home"></canvas>':mode===1?furnished(m,p):mode===3?renders(m):mode===4?'':mode===6?cinema():mode===5?mep(m):interior()}</div>
  <div class="chips">${mode===0?`<button onclick="spin=!spin;update()">${spin?'Pause':'Rotate'}</button><small>Drag to turn</small>`:''}
  ${mode!==2&&mode!==3&&mode!==4?'<button onclick="p.mirror=1-p.mirror;update()">Mirror plan</button>':''}</div>
  <div class="row"><div><small>Footprint</small><h3>${fmt(m.area)} ft²</h3></div><div><small>Build estimate</small><h3>${money(m.cost)}</h3></div></div>
  <small>At ₹${p.rate}/ft² · excludes land, fees and interiors. Concept only. Verify site conditions, regulations and structure before building.</small>
  <div class="chips"><button class="primary" onclick="save(this)">Save design</button><button onclick="reportPlan()">Engineer brief ↗</button></div>`
- if(mode===4)startTour(m,p)
+ if(mode===4)panorama(m);if(mode===6)startTour(m,p)
  if(mode===0)orbit($('canvas'),m,spin)
 }
 function cabinet(){
@@ -90,7 +90,7 @@ function cabinet(){
 }
 function interior(){
  const [name,...spec]=finishes[p.finish]
- return cabinet()+'<h3>'+name+'</h3><div style="border-radius:12px;height:28px;background:'+spec[4]+'"></div><table>'+['Cabinet finish','Flooring','Wall finish','Hardware'].map((k,i)=>'<tr><td>'+k+'</td><td>'+spec[i]+'</td></tr>').join('')+'</table><p>Kitchen concept · 600 mm deep worktop, 850 mm high. Confirm appliance sizes, clearances and services before fabrication.</p>'
+ return '<div class="gallery finish'+p.finish+'" style="background-position:100% 0"></div><small>Kitchen finish reference · concept elevations below</small>'+elevations()+'<h3>'+name+'</h3><div style="border-radius:12px;height:28px;background:'+spec[4]+'"></div><table>'+['Cabinet finish','Flooring','Wall finish','Hardware'].map((k,i)=>'<tr><td>'+k+'</td><td>'+spec[i]+'</td></tr>').join('')+'</table><p>Kitchen concept · 600 mm deep worktop, 850 mm high. Confirm appliance sizes, clearances and services before fabrication.</p>'
 }
 function save(button){
  try{localStorage.nests=JSON.stringify([p,...saved().filter(x=>JSON.stringify(x)!==JSON.stringify(p))]);button.textContent='Saved ✓'}catch{button.textContent='Storage unavailable'}
@@ -99,7 +99,7 @@ function reportPlan(){
  const m=layout(p)
  $('#report').innerHTML=`<h2>${styles[p.style]} · Concept brief</h2>
  <p>Plot ${p.w} × ${p.d} ft · ${fmt(p.w*p.d/9)} sq yd · ${p.face} road<br>Gaps in feet · front ${p.front}, rear ${p.rear}, each side ${p.side}</p>
- ${plan(m,p)}<table><tr><th>Space</th><th>Width × depth (ft)</th><th>ft²</th></tr>${m.rooms.map(r=>`<tr><td>${r.name}</td><td>${fmt(r.w)} × ${fmt(r.d)}</td><td>${fmt(r.w*r.d)}</td></tr>`).join('')}</table>
+ ${furnished(m,p)}<table><tr><th>Space</th><th>Width × depth (ft)</th><th>ft²</th></tr>${m.rooms.map(r=>`<tr><td>${r.name}</td><td>${fmt(r.w)} × ${fmt(r.d)}</td><td>${fmt(r.w*r.d)}</td></tr>`).join('')}</table>
  <p>Gross footprint ${fmt(m.area)} ft² × ₹${p.rate} = ${money(m.cost)}. Excludes land, fees and interiors.</p>${interior()}
  ${mep(m,true)}<b>For professional review only</b><p>Gross zones exclude wall deductions. Verify measurements, setbacks, access, openings, ventilation, services and structural design with qualified local professionals. Unsuitable for construction or approvals.</p>`
  $('dialog').showModal()
