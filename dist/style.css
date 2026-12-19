@@ -48,3 +48,17 @@ nav{gap:0}nav a{padding:11px 7px;font-size:13px}
 @media(max-width:390px){header>a{font-size:17px}header svg{width:24px}nav a{padding:10px 5px}}
 @media print{body>*:not(dialog),dialog button{display:none!important}dialog[open]{display:block;position:static;max-height:none;width:100%;overflow:visible;border:none;padding:0}dialog::backdrop{background:white}#report svg{max-height:340px;width:100%}tr{break-inside:avoid}}
 @media print{body:has(dialog[open]){overflow:visible}#report h3{break-after:avoid}#report svg{max-height:245px}}
+[hidden]{display:none!important}
+.gallery{background-size:200% 200%;aspect-ratio:1.5;border-radius:17px;position:relative;overflow:hidden}
+.gallery.photo{aspect-ratio:1.5;background-size:200% 200%}
+.gallery.photo{aspect-ratio:1}
+.caption{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:35px 14px 14px;background:linear-gradient(transparent,#101e18b3);color:white;font:20px Georgia}
+.caption button{padding:13px 16px;background:#fffaf1;color:#163f34}
+.compact,.panel>.chips{gap:6px}
+.compact button,.panel>.chips button{font-size:13px;padding:11px 13px}
+i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:6px}
+#movie,video{width:100%;aspect-ratio:16/9;border-radius:16px;margin-bottom:10px;cursor:auto}
+#seek{accent-color:#164d3d;padding:8px 0}
+#cinema .row{font-size:14px}
+.panel{min-width:0}
+@media(max-width:600px){.caption{font-size:16px;padding:25px 10px 10px}.caption button{font-size:12px;padding:10px}.compact button,.panel>.chips button{padding:10px;font-size:12px}}
