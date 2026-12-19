@@ -16,7 +16,7 @@ with sync_playwright() as pw:
  t.get_by_text('MEP',exact=True).click()
  t.get_by_role('button',name='Plumbing').click()
  assert t.locator('#drawing circle').count()==2
- t.get_by_text('Walkthrough',exact=True).click()
+ t.get_by_text('Video study',exact=True).click()
  print(t.inner_text('#cinema'),errors,flush=True)
  t.click('#play')
  t.locator('#movie').screenshot(path='/tmp/shot.png')
